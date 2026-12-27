@@ -46,17 +46,7 @@ The following terminal views are rendered from real local CLI runs using fiction
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[User idea] --> B[Validate and save draft]
-    B --> C[Review exact revision]
-    C --> D{Explicit approval?}
-    D -- No --> B
-    D -- Yes --> E[Atomic transaction]
-    E --> F[Workspace task ledger]
-    E --> G[Local event trail]
-    F --> H[Respect dependencies]
-```
+![Local planning and approval architecture](architecture.png)
 
 The application separates planning from execution. The CLI accepts the user's input, validates it, and stores a proposal in the local ledger. The approval operation checks the workspace, draft identifier and revision inside a database transaction. Once the draft is approved, ordered tasks are created and the draft is consumed. The event trail supplies a simple record of these actions.
 
